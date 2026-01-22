@@ -9,9 +9,9 @@ class Holding(BaseModel):
 
 class PortfolioRequest(BaseModel):
     holdings: List[Holding]
-    expected_returns: List[float]
-    covariance_matrix: List[List[float]]
-    correlation_matrix: List[List[float]]
+    expected_returns: List[float] = None
+    covariance_matrix: List[List[float]] = None
+    correlation_matrix: List[List[float]] = None
     risk_free_rate: float = 0.0
 
 
@@ -21,3 +21,4 @@ class OptimizationResponse(BaseModel):
     volatility: float
     sharpe: float
     insights: list
+    covariance_matrix: List[List[float]]
