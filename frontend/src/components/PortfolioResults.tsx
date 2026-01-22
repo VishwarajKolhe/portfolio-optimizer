@@ -1,3 +1,5 @@
+import AllocationChart from "./AllocationChart";
+
 interface Insight {
   type: string;
   asset?: string;
@@ -32,17 +34,21 @@ export default function PortfolioResults({ data }: PortfolioResultsProps) {
         <Metric title="Sharpe Ratio" value={data.sharpe.toFixed(2)} />
       </div>
 
-      {/* Weights */}
-      <div className="bg-white p-4 rounded shadow">
-        <h3 className="font-semibold mb-2">Optimal Allocation</h3>
-        <ul className="text-sm space-y-1">
-          {data.weights.map((w, i) => (
-            <li key={i}>
-              Asset {i + 1}: <strong>{(w * 100).toFixed(2)}%</strong>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <AllocationChart weights={data.weights} />
+
+  <div className="bg-white p-4 rounded shadow">
+    <h3 className="font-semibold mb-2">Optimal Allocation</h3>
+    <ul className="text-sm space-y-1">
+      {data.weights.map((w, i) => (
+        <li key={i}>
+          Asset {i + 1}: <strong>{(w * 100).toFixed(2)}%</strong>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
 
       {/* Insights */}
       <div className="bg-white p-4 rounded shadow">
