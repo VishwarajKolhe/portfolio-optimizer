@@ -7,4 +7,5 @@ router = APIRouter()
 
 @router.post("/optimize", response_model=OptimizationResponse)
 def optimize_portfolio(request: PortfolioRequest):
+    print(" analyze_portfolio CALLED ")
     return analyze_portfolio(request)

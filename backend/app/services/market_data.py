@@ -6,7 +6,7 @@ import numpy as np
 
 # Enable caching to avoid Yahoo Finance rate limits
 # This creates a 'finance_cache.sqlite' file to store responses
-requests_cache.install_cache('finance_cache', expire_after=86400) # 24 hours
+requests_cache.install_cache('finance_cache_v2', expire_after=86400) # 24 hours
 
 
 def generate_mock_prices(tickers: list[str], period: str = "1y") -> pd.DataFrame:
@@ -23,10 +23,17 @@ def generate_mock_prices(tickers: list[str], period: str = "1y") -> pd.DataFrame
     mock_data = {}
     
     for ticker in tickers:
-        # Start at 100, drift 10%, vol 20%
+        # Seed the random number generator based on the ticker name
+        # This ensures 'AAPL' always gets the same 'random' data, making it reproducible
+        np.random.seed(sum(ord(c) for c in ticker))
+        
+        # Start at 100, drift 5% (annual), vol 15% (annual)
         prices = [100.0]
+        daily_drift = 0.05 / days
+        daily_vol = 0.15 / np.sqrt(days)
+        
         for _ in range(days - 1):
-            change = np.random.normal(0.0004, 0.02) # daily returns
+            change = np.random.normal(daily_drift, daily_vol) 
             prices.append(prices[-1] * (1 + change))
         
         mock_data[ticker] = prices

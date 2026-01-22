@@ -1,4 +1,7 @@
 import AllocationChart from "./AllocationChart";
+import RiskContributionChart from "./RiskContributionChart";
+import EfficientFrontierChart from "./EfficientFrontierChart";
+
 
 interface Insight {
   type: string;
@@ -9,16 +12,23 @@ interface Insight {
 }
 
 interface PortfolioResultsProps {
+  assetNames: string[];
   data: {
     weights: number[];
     expected_return: number;
     volatility: number;
     sharpe: number;
     insights: Insight[];
+    covariance_matrix: number[][];
+    efficient_frontier?: {
+      risks: number[];
+      returns: number[];
+    };
   };
 }
 
-export default function PortfolioResults({ data }: PortfolioResultsProps) {
+export default function PortfolioResults({ data, assetNames }: PortfolioResultsProps) {
+  console.log("PortfolioResults data:", data);
   return (
     <div className="mt-6 space-y-6">
       {/* Metrics */}
@@ -35,19 +45,36 @@ export default function PortfolioResults({ data }: PortfolioResultsProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-  <AllocationChart weights={data.weights} />
+        <AllocationChart weights={data.weights} />
 
-  <div className="bg-white p-4 rounded shadow">
-    <h3 className="font-semibold mb-2">Optimal Allocation</h3>
-    <ul className="text-sm space-y-1">
-      {data.weights.map((w, i) => (
-        <li key={i}>
-          Asset {i + 1}: <strong>{(w * 100).toFixed(2)}%</strong>
-        </li>
-      ))}
-    </ul>
-  </div>
-</div>
+        <div className="bg-white p-4 rounded shadow">
+          <h3 className="font-semibold mb-2">Optimal Allocation</h3>
+          <ul className="text-sm space-y-1">
+            {data.weights.map((w, i) => (
+              <li key={i}>
+                {assetNames[i] || `Asset ${i + 1}`}: <strong>{(w * 100).toFixed(2)}%</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+
+      <RiskContributionChart
+        weights={data.weights}
+        covariance={data.covariance_matrix}
+      />
+
+      {/* Efficient Frontier */}
+      {data.efficient_frontier && (
+        <EfficientFrontierChart
+          frontier={data.efficient_frontier}
+          optimalRisk={data.volatility}
+          optimalReturn={data.expected_return}
+        />
+      )}
+
+
 
 
       {/* Insights */}

@@ -89,15 +89,13 @@ export default function PortfolioForm() {
     );
 
     const payload = {
-      holdings: normalizedAssets.map((a) => ({
+      holdings: normalizedAssets.map(a => ({
         ticker: a.ticker,
         weight: a.weight,
       })),
-      expected_returns: normalizedAssets.map((a) => a.expectedReturn),
-      covariance_matrix,
-      correlation_matrix,
       risk_free_rate: riskFreeRate,
     };
+
 
     try {
       setResult(null); // Reset previous result
@@ -119,6 +117,14 @@ export default function PortfolioForm() {
       <div className="bg-white p-6 rounded shadow space-y-4">
         <h2 className="text-lg font-semibold">Portfolio Inputs</h2>
 
+        {/* Header Row */}
+        <div className="grid grid-cols-4 gap-3 text-sm font-medium text-gray-600 mb-2">
+          <span>Ticker</span>
+          <span>Exp. Return</span>
+          <span>Weight</span>
+          <span>Action</span>
+        </div>
+
         {assets.map((asset, i) => (
           <div key={i} className="grid grid-cols-4 gap-3 items-center">
             <input
@@ -134,7 +140,7 @@ export default function PortfolioForm() {
               onChange={(e) =>
                 updateAsset(i, "expectedReturn", Number(e.target.value))
               }
-              placeholder="Expected Return"
+              placeholder="0.10"
               className="border p-2 rounded"
             />
             <input
@@ -144,12 +150,12 @@ export default function PortfolioForm() {
               onChange={(e) =>
                 updateAsset(i, "weight", Number(e.target.value))
               }
-              placeholder="Weight"
+              placeholder="0.5"
               className="border p-2 rounded"
             />
             <button
               onClick={() => removeAsset(i)}
-              className="text-red-600 text-sm"
+              className="text-red-600 text-sm hover:text-red-800"
             >
               Remove
             </button>
@@ -158,14 +164,14 @@ export default function PortfolioForm() {
 
         <button
           onClick={addAsset}
-          className="text-blue-600 text-sm underline"
+          className="text-blue-600 text-sm underline mt-2"
         >
           + Add Asset
         </button>
 
-        <div className="mt-4">
-          <label className="block text-sm font-medium">
-            Risk-Free Rate
+        <div className="mt-6 border-t pt-4">
+          <label className="block text-sm font-medium mb-1">
+            Risk-Free Rate (Annual)
           </label>
           <input
             type="number"
@@ -179,14 +185,19 @@ export default function PortfolioForm() {
         <button
           onClick={handleOptimize}
           disabled={loading}
-          className="bg-blue-600 text-white px-4 py-2 rounded mt-4"
+          className="w-full bg-blue-600 text-white font-semibold px-4 py-3 rounded mt-6 hover:bg-blue-700 transition-colors disabled:bg-blue-300"
         >
           {loading ? "Optimizing..." : "Optimize Portfolio"}
         </button>
       </div>
 
       {/* RESULTS */}
-      {result && <PortfolioResults data={result} />}
+      {result && (
+        <PortfolioResults
+          data={result}
+          assetNames={assets.map((a) => a.ticker)}
+        />
+      )}
     </div>
   );
 }

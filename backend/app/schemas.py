@@ -22,3 +22,4 @@ class OptimizationResponse(BaseModel):
     sharpe: float
     insights: list
     covariance_matrix: List[List[float]]
+    efficient_frontier: dict = None

@@ -1,9 +1,12 @@
+import PortfolioForm from "./components/PortfolioForm";
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-grey-50 flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-gray-900">
-        Portfolio Optimizer
+    <div className="min-h-screen bg-gray-100 p-6">
+      <h1 className="text-2xl font-bold mb-6 text-center">
+        Investment Portfolio Optimizer
       </h1>
+      <PortfolioForm />
     </div>
   );
 }
